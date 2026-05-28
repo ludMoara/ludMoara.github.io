@@ -1,0 +1,177 @@
+:root {
+    --bg: #FDFBF7;
+    --text: #1A1A1A;
+    --accent: #B59352;
+    --border: #E8E4D9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+.retro-border {
+    position: fixed;
+    top: 15px; left: 15px; right: 15px; bottom: 15px;
+    border: 1px solid var(--border);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.main-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 25px;
+    text-align: center;
+}
+
+/* Hero Section */
+.main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 400;
+    margin: 20px 0;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.main-title span { font-style: italic; color: var(--accent); text-transform: lowercase; }
+
+.subtitle { letter-spacing: 3px; font-size: 0.75rem; opacity: 0.8; }
+
+.divider { font-size: 1.2rem; color: var(--accent); margin: 50px 0; }
+
+/* Itinerário */
+.itinerary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+@media (max-width: 600px) { .itinerary { grid-template-columns: 1fr; } }
+
+.day-card {
+    padding: 40px 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    background: #fff;
+    transition: transform 0.3s;
+}
+
+.day-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+
+.day-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.day-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 15px; }
+
+.event-desc { font-size: 0.9rem; margin-bottom: 15px; font-weight: 300; }
+
+.event-time { font-weight: 600; font-size: 0.8rem; color: var(--accent); }
+
+/* RSVP Form */
+.rsvp-card {
+    background: #fff;
+    padding: 50px 30px;
+    border: 1px solid var(--text);
+    margin-top: 40px;
+}
+
+.rsvp-intro { margin-bottom: 30px; font-style: italic; }
+
+.input-wrapper { margin-bottom: 25px; }
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    font-family: inherit;
+    outline: none;
+    text-align: center;
+}
+
+/* Checkboxes Estilizados */
+.checkbox-group {
+    text-align: left;
+    max-width: 300px;
+    margin: 0 auto 30px;
+}
+
+.checkbox-group p { font-weight: 600; font-size: 0.8rem; margin-bottom: 15px; text-align: center; }
+
+.custom-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.custom-check input { margin-right: 10px; accent-color: var(--accent); }
+
+button {
+    background: var(--text);
+    color: #fff;
+    padding: 15px 40px;
+    border: none;
+    letter-spacing: 2px;
+    cursor: pointer;
+    width: 100%;
+    transition: 0.3s;
+}
+
+button:hover { background: var(--accent); }
+
+/* Loader */
+.loader {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--bg);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 500;
+}
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.photo-box {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #eee; /* Cor de fundo caso não tenha foto */
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ajuste para celular: fotos ficam uma embaixo da outra ou menores */
+@media (max-width: 480px) {
+    .photo-gallery {
+        grid-template-columns: 1fr; /* Uma foto por linha no celular */
+    }
+}
+
+.loader-text { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 8px; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+footer { margin-top: 60px; font-size: 0.7rem; letter-spacing: 2px; opacity: 0.6; }
+.mini-text { margin-top: 10px; font-style: italic; }
